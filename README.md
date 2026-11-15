@@ -5,21 +5,29 @@
   </picture>
 </p>
 
-<h1 align="center">FamilyQuant 2.1.19</h1>
+<h1 align="center">FamilyQuant 2.1.20</h1>
 
 <p align="center">Protein-family composition from your own evidence.</p>
 
 FamilyQuant is a Windows desktop application for exploring protein-family composition from database identifications and de novo peptide evidence. It lets you curate families with your own panel and quantify their contributions across runs. It writes a report from the project's results, with a Word document, a workbook and an interactive page.
 
-[Download FamilyQuant 2.1.19](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest) · [Step-by-step guide](#step-by-step) · [Troubleshooting](#troubleshooting)
+[Download FamilyQuant 2.1.20](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest) · [Step-by-step guide](#step-by-step) · [Troubleshooting](#troubleshooting)
 
 
-## What's new in 2.1.19
+## What's new in 2.1.20
+
+- **Contaminants get their own row.** A family made only of contaminants (every target member carries the contaminant_ prefix, such as trypsin or keratins) is no longer ranked as a family: its signal goes to one "contaminants" row beside shared and unattributed, in the Results chart and pie, the HTML report (its diversity chart included) and the Word and workbook tables. A family that also holds other proteins stays a family, and no other value changes.
+- **Save the curated families on their own.** File > Save families as (.fcf) writes the curated families, their evidence and your family list without any sample's quantitation, so the curated tool and the results project are separate files.
+- **From TIC to families on the Results screen.** A panel follows the recorded TIC down to the isotope envelopes measured, the PSM and de novo signal and the signal credited to families, with the peptide and family counts.
+- **One name per base.** PSM only, PSM and de novo, Isotope envelopes (measured), Isotope envelopes (measured and identified) and TIC, the same everywhere. Under TIC the part outside the shown families is split into peptide signal outside them and signal not explained by PSM and de novo.
+- **Log-log diversity chart.** The report's abundance against database-protein diversity chart uses logarithmic axes.
+
+### Earlier highlights
+
+**2.1.19** introduced:
 
 - **The report exports after Fetch UniProt families.** Fetching the UniProt families after Apply grouping no longer stops Export with "Family assignment evidence is missing or out of date": that download serves only the Database gap estimate, and grouping never reads it. A project already saved in that state needs no new grouping: Export checks the assignments against the current evidence and goes on when no protein would get another family.
 - **Review grouping shows only tabs with something in them.** A tab under Show all options with no row for your project is hidden until it has one.
-
-### Earlier highlights
 
 **2.1.18** introduced:
 
@@ -152,9 +160,9 @@ All screenshots on this page use synthetic data.
 
 Use 64-bit Windows 10 or 11.
 
-Install FamilyQuant 2.1.19 for your Windows user:
+Install FamilyQuant 2.1.20 for your Windows user:
 
-1. Open the [latest release](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest), check that it is version 2.1.19, and download its `FamilyQuant2-<version>-Setup.exe` installer.
+1. Open the [latest release](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest), check that it is version 2.1.20, and download its `FamilyQuant2-<version>-Setup.exe` installer.
 2. Run the installer. It installs for the current user without administrator privileges in `%LOCALAPPDATA%\Programs\FamilyQuant2` and creates a Start menu shortcut.
 3. If Windows shows **Windows protected your PC**, choose **More info > Run anyway**. The installer is unsigned.
 
