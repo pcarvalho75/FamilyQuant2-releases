@@ -5,24 +5,48 @@
   </picture>
 </p>
 
-<h1 align="center">FamilyQuant 2.1.20</h1>
+<h1 align="center">FamilyQuant 2.1.21</h1>
 
 <p align="center">Protein-family composition from your own evidence.</p>
 
 FamilyQuant is a Windows desktop application for exploring protein-family composition from database identifications and de novo peptide evidence. It lets you curate families with your own panel and quantify their contributions across runs. It writes a report from the project's results, with a Word document, a workbook and an interactive page.
 
-[Download FamilyQuant 2.1.20](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest) · [Step-by-step guide](#step-by-step) · [Troubleshooting](#troubleshooting)
+[Download FamilyQuant 2.1.21](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest) · [Step-by-step guide](#step-by-step) · [Troubleshooting](#troubleshooting)
 
 
-## What's new in 2.1.20
+## What's new in 2.1.21
+
+- **Compare with a published composition.** On Results, choose **Compare with a published composition...**, enter the published percentages and citation, and map the rows to your families. FamilyQuant rescales the families present in both profiles, reports overlap, Spearman rank agreement and per-family differences, and uses the same values in HTML, Word, workbook and CSV. Publication figures export as SVG, PNG and PDF. Labels stay inside their family bands, markers clear the labels and long column titles lift when needed; the geometry checks still stop a colliding export and name its elements.
+- **Protein-unique against family-unique signal.** Compare measured peptide signal that reaches one protein with signal that reaches one family, including peptides shared by proteins within that family. PSM only is the headline; PSM and de novo is supplementary. A de novo peptide counts as protein-unique only if all its best-score homology hits fall in one protein. Signal shared between families, unattributed signal and contaminants stay separate. The CSV export writes its three study-constant provenance texts once in `peptide_sharing_provenance.csv` beside `peptide_sharing.csv`, preserving the remaining columns.
+- **English display labels on a project copy.** `--set-display-labels` writes approved English labels into the family list's other-language names and selects those names for reports. The Curate families table and its selected-family heading now use the same display names and fallback as Results and reports. Choosing Name keeps the curation's annotation and description labels. Viewing or selecting a family leaves curation, evidence, memberships and stored quantitation unchanged.
+- **Publication source data and a full label key.** Shared publication exports include the exact drawn values, native study snapshot, caption and abbreviation-to-full-name key. `--replot-publication-figure` redraws the saved scene from its source CSV without reopening a project or recalculating statistics.
+- **Clearer publication figures.** The workflow's Curate, grouping and Quantify panels show their text without ellipses; protein-unique bars have centred labels and distinct residual colours; composition and withholding plots have clearer labels, axes and units; published-composition headers and donut labels align at both widths. Captions state their bases; the published-composition caption defines overlap as the sum of smaller rescaled family percentages. Every shown value stays traced to its native study, and the shared geometry checks still refuse collisions.
+- **Composition and calibration figures.** `--composition-figure` exports stored family run means, sample SD, individual runs, CV tables and signal-closure tables. Optional companion study outputs have recorded file hashes and explicit reasons for unavailable values. `--calibration-figure` draws the retained Rule B calibration curves and recorded selected point. Both use the shared publication writer at 85 and 175 mm.
+- **A workflow figure from the project.** `--workflow-figure` renders the project's own screens off screen and writes a publication figure with its source data.
+- **Fetch and reuse domain positions.** `--fetch-domain-positions` fetches sequence-checked Pfam coordinates into a project copy for a chosen protein scope. `--reuse` carries matching positions and their original source records from an earlier project, then fetches the rest. Fetching positions no longer marks family grouping out of date when the grouping facts and memberships are unchanged. Studies that use domain positions still require current coordinates and can need recomputation.
+- **Quantify opens with the project's recorded settings.** Input paths and analysis choices are restored when a project opens. An older record with a three-isotope setting and one-point rule opens the next Quantify at six and three; other recorded pairs keep their settings. Stored results stay as saved until Quantify runs again.
+- **The Results sensitivity table from a saved project.** `--family-sensitivity` runs the Results screen's Calculate workflow on a computed project copy and exports its stored table. `--compare` uses a compatible saved computed project as a second variant. Both source projects remain unchanged.
+- **The withholding ladder.** On a project copy, withhold the sample's species, genus and subfamily from attribution and follow where the same measured peptides go. The full curation stays fixed, and the output separates recovery by attribution route and records each rule's scope. This checks attribution, not what a new spectrum search against a reduced database would identify.
+- **Check your curation one protein at a time.** Curation leave-one-out hides each protein's family, excludes its entry and isoforms from training, and asks the recorded grouping rules to place it again. Tables distinguish right, wrong, abstained and unscorable cases. This measures agreement with stored curation, not independent biological truth.
+- **Resolve mixed and sister families by evidence.** New checks use the family list, stored UniProt families and domain evidence to separate conflicting members or join sister families of the same protein type. A different UniProt family or mixed family evidence keeps a sister for review. Every move and overruled refusal is recorded; undecidable cases and protected manual choices remain visible.
+- **One minimum length for homology credit.** A peptide that reaches a protein by resemblance must meet the minimum length selected for Quantify, whether identified or de novo. A shorter peptide can still count where it is contained exactly. This changes attribution, not the measured signal; saved results keep their values until Quantify is run again.
+- **Two checks against misleading resemblance.** When enabled, Rule A keeps a homology match in shared signal when at least 50% of its aligned stretch lies inside one Pfam domain instance carried by two or more curated families. Rule B requires enough sequence evidence in short aligned stretches, using a frozen threshold calibrated on public reviewed sequences with known family labels. Each rule records its scope independently; Rule A accepts Off, IdentifiedOnly or AllRoutes. Rule B defaults to IdentifiedOnly. Exact containment keeps its usual credit; older projects without these guards keep their recorded behaviour.
+- **Reliable provenance and cache replay.** Evidence-fetch resume keeps source and response retrieval timestamps aligned, and cached family attribution restores each recorded credit route. Native workbook validation follows the reviewed table layout.
+- **Terminal modification markers are read correctly.** PatternLab's lower-case markers before or after a peptide are no longer mistaken for amino-acid residues. Real terminal residues and other modifications keep their meaning. Reopening preserves saved results; running Quantify again applies the correction.
+
+**Defaults:** Rule A is Off by default for new computations; IdentifiedOnly and AllRoutes remain available. Rule B defaults to IdentifiedOnly. Stored projects keep their recorded scopes and saved results.
+
+For 2.1.21, the freshness check for the 1,950 historical feature-ledger test receipts is explicitly skipped because those receipts cannot be verified in this checkout. They are not counted as newly verified evidence.
+
+### Earlier highlights
+
+**2.1.20** introduced:
 
 - **Contaminants get their own row.** A family made only of contaminants (every target member carries the contaminant_ prefix, such as trypsin or keratins) is no longer ranked as a family: its signal goes to one "contaminants" row beside shared and unattributed, in the Results chart and pie, the HTML report (its diversity chart included) and the Word and workbook tables. A family that also holds other proteins stays a family, and no other value changes.
 - **Save the curated families on their own.** File > Save families as (.fcf) writes the curated families, their evidence and your family list without any sample's quantitation, so the curated tool and the results project are separate files.
 - **From TIC to families on the Results screen.** A panel follows the recorded TIC down to the isotope envelopes measured, the PSM and de novo signal and the signal credited to families, with the peptide and family counts.
 - **One name per base.** PSM only, PSM and de novo, Isotope envelopes (measured), Isotope envelopes (measured and identified) and TIC, the same everywhere. Under TIC the part outside the shown families is split into peptide signal outside them and signal not explained by PSM and de novo.
 - **Log-log diversity chart.** The report's abundance against database-protein diversity chart uses logarithmic axes.
-
-### Earlier highlights
 
 **2.1.19** introduced:
 
@@ -160,9 +184,9 @@ All screenshots on this page use synthetic data.
 
 Use 64-bit Windows 10 or 11.
 
-Install FamilyQuant 2.1.20 for your Windows user:
+Install FamilyQuant 2.1.21 for your Windows user:
 
-1. Open the [latest release](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest), check that it is version 2.1.20, and download its `FamilyQuant2-<version>-Setup.exe` installer.
+1. Open the [latest release](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest), check that it is version 2.1.21, and download its `FamilyQuant2-<version>-Setup.exe` installer.
 2. Run the installer. It installs for the current user without administrator privileges in `%LOCALAPPDATA%\Programs\FamilyQuant2` and creates a Start menu shortcut.
 3. If Windows shows **Windows protected your PC**, choose **More info > Run anyway**. The installer is unsigned.
 
