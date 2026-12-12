@@ -5,16 +5,26 @@
   </picture>
 </p>
 
-<h1 align="center">FamilyQuant 2.1.21</h1>
+<h1 align="center">FamilyQuant 2.1.22</h1>
 
 <p align="center">Protein-family composition from your own evidence.</p>
 
 FamilyQuant is a Windows desktop application for exploring protein-family composition from database identifications and de novo peptide evidence. It lets you curate families with your own panel and quantify their contributions across runs. It writes a report from the project's results, with a Word document, a workbook and an interactive page.
 
-[Download FamilyQuant 2.1.21](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest) · [Step-by-step guide](#step-by-step) · [Troubleshooting](#troubleshooting)
+[Download FamilyQuant 2.1.22](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest) · [Step-by-step guide](#step-by-step) · [Troubleshooting](#troubleshooting)
 
 
-## What's new in 2.1.21
+## What's new in 2.1.22
+
+- **Large report tables stream to disk.** CSV tables and workbook worksheets use temporary files so large tables do not need one complete in-memory copy. Their full native rows, order and numeric formatting are retained. Sharing tables above 1,000 rows show a bounded summary preview in the HTML report and link to the full CSV in the report's companion data folder. The workbook keeps the complete table, and publication includes the CSV companions in its rollback operation.
+- **Captions identify their rule keys.** Withholding leak captions name the rule key used by their data, and leave supplement numbering to the publication.
+- **Compare short-window identity cuts on retained evidence.** The public study compares error and recovery across observed and reference identity cuts, OFF and exact-only controls. A project-copy study reports native family-share changes and per-cut withholding results. A publication figure combines the completed studies in six panels at 85 and 175 mm, with SVG, PNG, PDF and exact CSV/JSON sources. Public accepted error and project genus wrong-family signal retain their separate denominators.
+
+Every identity cut in the study is a study parameter on a copy: the Rule B minimum stays 0.89 and the general identity gate stays 0.80.
+
+### Earlier highlights
+
+**2.1.21** introduced:
 
 - **Compare with a published composition.** On Results, choose **Compare with a published composition...**, enter the published percentages and citation, and map the rows to your families. FamilyQuant rescales the families present in both profiles, reports overlap, Spearman rank agreement and per-family differences, and uses the same values in HTML, Word, workbook and CSV. Publication figures export as SVG, PNG and PDF. Labels stay inside their family bands, markers clear the labels and long column titles lift when needed; the geometry checks still stop a colliding export and name its elements.
 - **Protein-unique against family-unique signal.** Compare measured peptide signal that reaches one protein with signal that reaches one family, including peptides shared by proteins within that family. PSM only is the headline; PSM and de novo is supplementary. A de novo peptide counts as protein-unique only if all its best-score homology hits fall in one protein. Signal shared between families, unattributed signal and contaminants stay separate. The CSV export writes its three study-constant provenance texts once in `peptide_sharing_provenance.csv` beside `peptide_sharing.csv`, preserving the remaining columns.
@@ -35,10 +45,6 @@ FamilyQuant is a Windows desktop application for exploring protein-family compos
 - **Terminal modification markers are read correctly.** PatternLab's lower-case markers before or after a peptide are no longer mistaken for amino-acid residues. Real terminal residues and other modifications keep their meaning. Reopening preserves saved results; running Quantify again applies the correction.
 
 **Defaults:** Rule A is Off by default for new computations; IdentifiedOnly and AllRoutes remain available. Rule B defaults to IdentifiedOnly. Stored projects keep their recorded scopes and saved results.
-
-For 2.1.21, the freshness check for the 1,950 historical feature-ledger test receipts is explicitly skipped because those receipts cannot be verified in this checkout. They are not counted as newly verified evidence.
-
-### Earlier highlights
 
 **2.1.20** introduced:
 
@@ -184,9 +190,9 @@ All screenshots on this page use synthetic data.
 
 Use 64-bit Windows 10 or 11.
 
-Install FamilyQuant 2.1.21 for your Windows user:
+Install FamilyQuant 2.1.22 for your Windows user:
 
-1. Open the [latest release](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest), check that it is version 2.1.21, and download its `FamilyQuant2-<version>-Setup.exe` installer.
+1. Open the [latest release](https://github.com/pcarvalho75/FamilyQuant2-releases/releases/latest), check that it is version 2.1.22, and download its `FamilyQuant2-<version>-Setup.exe` installer.
 2. Run the installer. It installs for the current user without administrator privileges in `%LOCALAPPDATA%\Programs\FamilyQuant2` and creates a Start menu shortcut.
 3. If Windows shows **Windows protected your PC**, choose **More info > Run anyway**. The installer is unsigned.
 
